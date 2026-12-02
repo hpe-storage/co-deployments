@@ -217,6 +217,37 @@ spec:
           - displayName: CSI controller configuration
             description: "Configure CSI controller decorations"
             path: controller
+          - displayName: CSI controller replicas
+            description: "Number of CSI controller replicas, 1-3. Set to 3 to enable HA (default: 1)"
+            path: controller.replicas
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:number"
+          - displayName: CSI controller PodDisruptionBudget
+            description: "PodDisruptionBudget for the CSI controller, rendered only when replicas is greater than 1"
+            path: controller.podDisruptionBudget
+          - displayName: Enable CSI controller PodDisruptionBudget
+            description: "Create a PodDisruptionBudget with minAvailable 1 (default: true)"
+            path: controller.podDisruptionBudget.enabled
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:booleanSwitch"
+          - displayName: Distributed request deduplication
+            description: "Cross-pod duplicate-request deduplication timings, used only when replicas is greater than 1"
+            path: controller.distributedDedup
+          - displayName: Dedup Lease TTL
+            description: "Seconds before an unrenewed dedup Lease is stale (default: 60)"
+            path: controller.distributedDedup.ttl
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:number"
+          - displayName: Dedup reaper interval
+            description: "Seconds between garbage collection runs of stale dedup Leases (default: 900)"
+            path: controller.distributedDedup.reaperInterval
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:number"
+          - displayName: Dedup max hold duration
+            description: "Maximum seconds one request keeps renewing its dedup Lease (default: 300)"
+            path: controller.distributedDedup.maxHoldDuration
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:number"
           - displayName: CSI controller nodeSelector
             description: "Sets a nodeSelector on the CSI controller Pod"
             path: controller.nodeSelector
@@ -261,6 +292,11 @@ spec:
           - displayName: CSP configuration
             description: "Configure CSP decorations"
             path: csp
+          - displayName: CSP replicas
+            description: "Number of Primera/3PAR CSP replicas, 1-3. Set to 3 to enable active-passive HA (default: 1)"
+            path: csp.replicas
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:number"
           - displayName: CSP nodeSelector
             description: "Sets a nodeSelector on the CSP Pods"
             path: csp.nodeSelector

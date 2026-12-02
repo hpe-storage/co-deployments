@@ -143,6 +143,11 @@ rules:
     resources: ["leases"]
     verbs:
       ["get", "watch", "list", "delete", "update", "create", "patch"]
+  # Controller PodDisruptionBudget rendered by the chart when controller.replicas > 1
+  - apiGroups: ["policy"]
+    resources: ["poddisruptionbudgets"]
+    verbs:
+      ["get", "watch", "list", "delete", "update", "create", "patch"]
   - apiGroups: ["batch"]
     resources: ["jobs"]
     verbs: ["get", "watch", "list", "delete", "update", "create"]
