@@ -165,6 +165,11 @@ spec:
               csp:
                 description: CSP parameters to be configured
                 properties:
+                  replicas:
+                    description: Number of Primera/3PAR CSP replicas. Set 2 or 3 to enable active-passive HA through leader election (default 1)
+                    type: integer
+                    minimum: 1
+                    maximum: 3
                   resources:
                     description: Resources the HPE CSI Operator CSP containers will use.
                     properties:
@@ -555,6 +560,33 @@ spec:
               controller:
                 description: Controller parameters to be configured
                 properties:
+                  replicas:
+                    description: Number of CSI controller replicas. Set 2 or 3 to enable HA through leader election and cross-pod request deduplication (default 1)
+                    type: integer
+                    minimum: 1
+                    maximum: 3
+                  podDisruptionBudget:
+                    description: PodDisruptionBudget (minAvailable 1) for the CSI controller, rendered only when replicas is greater than 1
+                    properties:
+                      enabled:
+                        type: boolean
+                    type: object
+                  distributedDedup:
+                    description: Timings in seconds for cross-pod duplicate-request deduplication, used only when replicas is greater than 1
+                    properties:
+                      ttl:
+                        description: Seconds before an unrenewed dedup Lease is stale
+                        type: integer
+                        minimum: 1
+                      reaperInterval:
+                        description: Seconds between garbage collection runs of stale dedup Leases
+                        type: integer
+                        minimum: 1
+                      maxHoldDuration:
+                        description: Maximum seconds one request keeps renewing its dedup Lease
+                        type: integer
+                        minimum: 1
+                    type: object
                   resources:
                     description: Resources the HPE CSI Operator controller and sidecar containers will use.
                     properties:
