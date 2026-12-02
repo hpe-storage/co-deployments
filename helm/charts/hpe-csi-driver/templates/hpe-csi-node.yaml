@@ -51,7 +51,7 @@ spec:
               mountPath: /sys
             - name: etc-hpe-storage-dir
               mountPath: /etc/hpe-storage
-            {{- if .Values.disableNodeConfiguration }}
+            {{- if not .Values.disableNodeConfiguration }}
             - name: runsystemd
               mountPath: /run/systemd
             - name: etcsystemd
@@ -218,7 +218,7 @@ spec:
               mountPath: /etc/kubernetes
             - name: sys
               mountPath: /sys
-            {{- if .Values.disableNodeConfiguration }}
+            {{- if not .Values.disableNodeConfiguration }}
             - name: runsystemd
               mountPath: /run/systemd
             - name: etcsystemd
@@ -266,7 +266,7 @@ spec:
         - name: etc-kubernetes
           hostPath:
             path: /etc/kubernetes
-        {{- if .Values.disableNodeConfiguration }}
+        {{- if not .Values.disableNodeConfiguration }}
         - name: runsystemd
           hostPath:
             path: /run/systemd
