@@ -62,7 +62,7 @@
         "iscsi",
         "logLevel",
         "kubeletRootDir",
-	"nodeIdentityDir",
+        "nodeIdentityDir",
         "disableNodeGetVolumeStats",
         "disableNodeMonitor",
         "disableHostname",
