@@ -57,7 +57,7 @@ The following table lists the configurable parameters of the chart and their def
 | controller.resources      | A resource block with requests and limits for controller containers.                               | From [values.yaml](https://github.com/hpe-storage/co-deployments/blob/master/helm/values/csi-driver) |
 | csp.labels                | Additional labels for CSP Pods.                                                                    | {}               |
 | csp.nodeSelector          | Node labels for CSP Pods assignment.                                                               | {}               |
-| csp.affinity              | Affinity rules for the CSP Pods.                                                                   | {}               |
+| csp.affinity              | Affinity rules for the CSP Pods; overrides the default HA affinity.                                  | {}               |
 | csp.tolerations           | Node taints to tolerate for the CSP Pods.                                                          | []               |
 | csp.resources             | A resource block with requests and limits for CSP containers.                                      | From [values.yaml](https://github.com/hpe-storage/co-deployments/blob/master/helm/values/csi-driver) |
 | node.labels               | Additional labels for HPE CSI Driver node Pods.                                                    | {}               |
