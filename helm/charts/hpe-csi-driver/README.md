@@ -50,22 +50,17 @@ The following table lists the configurable parameters of the chart and their def
 | iscsi.chapSecretName      | Secret containing chapUser and chapPassword for iSCSI                                              | ""               |
 | logLevel                  | Log level. Can be one of `info`, `debug`, `trace`, `warn` and `error`.                             | info             |
 | kubeletRootDir            | The kubelet root directory path.                                                                   | /var/lib/kubelet |
+| replicas                  | Replica count for both `hpe-csi-controller` and `hpe_3par_primera_csp` (`primera3par-csp`, serving Alletra B10000/9000, Primera and 3PAR). Set 2 or 3 for HA; must be between 1 and 3. Does not scale other CSPs or node pods. | 1 |
 | controller.labels         | Additional labels for HPE CSI Driver controller Pods.                                              | {}               |
 | controller.nodeSelector   | Node labels for HPE CSI Driver controller Pods assignment.                                         | {}               |
 | controller.affinity       | Affinity rules for the HPE CSI Driver controller Pods.                                             | {}               |
 | controller.tolerations    | Node taints to tolerate for the HPE CSI Driver controller Pods.                                    | []               |
 | controller.resources      | A resource block with requests and limits for controller containers.                               | From [values.yaml](https://github.com/hpe-storage/co-deployments/blob/master/helm/values/csi-driver) |
-| controller.replicas       | Number of controller replicas for HA. Leader election on the 7 leader-election-capable sidecars, the pod-monitor Lease and cross-pod request dedup activate automatically when greater than 1. Must be between 1 and 3. | 1 |
-| controller.podDisruptionBudget.enabled | Enable a PodDisruptionBudget (minAvailable: 1) for the hpe-csi-controller Deployment. Only rendered when `controller.replicas` > 1. | true |
-| controller.distributedDedup.ttl            | Cross-pod duplicate-request dedup Lease TTL in seconds. Used only when no `--dbserver` is configured and `controller.replicas` > 1. | 60 |
-| controller.distributedDedup.reaperInterval | Interval in seconds for garbage-collecting stale duplicate-request dedup Leases.                      | 900 |
-| controller.distributedDedup.maxHoldDuration | Max seconds a single request keeps renewing its duplicate-request dedup Lease (hpe-csi-driver and csi-extensions); bounds how long a wedged handler can block retries for the same key. | 300 |
 | csp.labels                | Additional labels for CSP Pods.                                                                    | {}               |
 | csp.nodeSelector          | Node labels for CSP Pods assignment.                                                               | {}               |
-| csp.affinity              | Affinity rules for the CSP Pods. When unset and `csp.replicas` > 1, a hard podAntiAffinity + topologySpreadConstraints is applied by default (one CSP pod per node). | {} |
+| csp.affinity              | Affinity rules for the CSP Pods. When unset and `replicas` > 1, hard podAntiAffinity + topologySpreadConstraints are applied to `primera3par-csp` by default (one CSP pod per node). | {} |
 | csp.tolerations           | Node taints to tolerate for the CSP Pods.                                                          | []               |
 | csp.resources             | A resource block with requests and limits for CSP containers.                                      | From [values.yaml](https://github.com/hpe-storage/co-deployments/blob/master/helm/values/csi-driver) |
-| csp.replicas              | Number of primera3par-csp replicas for HA. Active-passive via the alletra-9000-primera-and-3par-csp-leader Lease when greater than 1; no leader election at 1. Must be between 1 and 3. | 1 |
 | node.labels               | Additional labels for HPE CSI Driver node Pods.                                                    | {}               |
 | node.nodeSelector         | Node labels for HPE CSI Driver node Pods assignment.                                               | {}               |
 | node.affinity             | Affinity rules for the HPE CSI Driver node Pods.                                                   | {}               |
@@ -77,9 +72,15 @@ The following table lists the configurable parameters of the chart and their def
 `*` = Disabling node conformance and configuration may prevent the CSI driver from functioning properly. See the [manual node configuration](https://scod.hpedev.io/csi_driver/operations.html#manual_node_configuration) section on SCOD to understand the consequences.
 <br />`**` = The default value is the current well tested upper limit. Do not increase the default value unless the use case has been well tested and is within the [Known Limitations](https://scod.hpedev.io/csi_driver/index.html#known_limitations) for how many paths that are allowed.
 
-**Note:** the primera3par-csp Deployment always injects a `POD_NAMESPACE` downward-API env var and `/healthz` (liveness) + `/readyz` (readiness) probes — these are not configurable toggles. `/readyz` is leadership-gated when `csp.replicas` > 1 and always ready at 1.
+When `replicas` > 1, leader election on the 7 leader-election-capable controller sidecars, the pod-monitor Lease, and cross-pod request deduplication activate automatically. The `primera3par-csp` Deployment uses active-passive leader election via the `alletra-9000-primera-and-3par-csp-leader` Lease.
 
-#### Single replica (default: `controller.replicas=1` / `csp.replicas=1`)
+A controller PodDisruptionBudget with `minAvailable: 1` is automatically rendered when `replicas` > 1 and omitted at 1. Cross-pod request deduplication for `hpe-csi-driver` and `csi-extensions` uses fixed timings: Lease TTL **60s**, reaper interval **900s**, and maximum Lease hold duration **300s**. It is used only when no `--dbserver` is configured. The longer reaper interval limits redundant housekeeping calls from each replica; the maximum hold duration prevents a wedged request from renewing its Lease forever.
+
+**Configuration migration:** replace `controller.replicas` and `csp.replicas` with the single top-level `replicas` value (Operator: `spec.replicas`). The `controller.distributedDedup` and `controller.podDisruptionBudget` settings have been removed; timings and PDB activation are no longer configurable through values.
+
+**Note:** the primera3par-csp Deployment always injects a `POD_NAMESPACE` downward-API env var and `/healthz` (liveness) + `/readyz` (readiness) probes — these are not configurable toggles. `/readyz` is leadership-gated when `replicas` > 1 and always ready at 1.
+
+#### Single replica (default: `replicas=1`)
 
 With one replica there is no leader election and no Kubernetes Lease of any kind: the sidecars run without `--leader-election`, the CSP serves without the `alletra-9000-primera-and-3par-csp-leader` Lease, the pod monitor runs without the `hpe-csi-driver-podmonitor-leader` Lease, and duplicate requests are detected in-process only. These still differ from releases before HA support:
 
@@ -96,7 +97,7 @@ With one replica there is no leader election and no Kubernetes Lease of any kind
 
 ```text
 kubectl -n <namespace> scale deployment/hpe-csi-controller --replicas=0
-helm upgrade ... --set controller.replicas=<n> --set csp.replicas=<n>
+helm upgrade ... --set replicas=<n>
 ```
 
 After going from 3 to 1 replicas, leftover Leases are harmless but can be removed:

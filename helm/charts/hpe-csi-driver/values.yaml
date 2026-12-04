@@ -55,29 +55,13 @@ kubeletRootDir: "/var/lib/kubelet"
 # Relocate the /etc/hpe-storage directory (prefers to survive reboots)
 nodeIdentityDir: "/etc/hpe-storage"
 
+# Replica count for both the hpe-csi-controller and hpe_3par_primera_csp
+# (Alletra B10000/9000, Primera and 3PAR) pods. Does not scale other CSPs or node pods.
+# Default 1 disables leader election and uses in-process request deduplication.
+# Set 2 or 3 for high availability. Must be between 1 and 3.
+replicas: 1
+
 controller:
-
-  # Number of controller replicas. Default 1: single replica, no leader election, no pod-monitor
-  # Lease, in-process dedup only. Set 2 or 3 for high availability (active-passive via leader
-  # election on the sidecars). Must be between 1 and 3.
-  replicas: 1
-
-  podDisruptionBudget:
-    enabled: true
-
-  # Cross-pod duplicate-request dedup for hpe-csi-driver and csi-extensions controller RPCs
-  # used when no --dbserver is configured (the common case) and controller.replicas > 1. Backed by one
-  # Kubernetes Lease per in-flight request key; ttl controls staleness/steal timing, reaperInterval
-  # controls how often orphaned stale Leases are garbage-collected. reaperInterval defaults much
-  # longer than ttl since the reaper is pure housekeeping, not correctness-critical (see
-  # TryAcquire's steal-on-acquire), and every replica runs its own reaper (not leader-elected), so a
-  # longer interval also limits redundant List calls. maxHoldDuration bounds how long a Lease is
-  # kept renewed for one request, so a wedged handler that never calls Release still lets the Lease
-  # go stale and become stealable instead of blocking that key forever.
-  distributedDedup:
-    ttl: 60
-    reaperInterval: 900
-    maxHoldDuration: 300
 
   # These values map directly to yaml in the deployment spec, see the kubernetes docs for info
   labels: {}
@@ -99,11 +83,6 @@ controller:
       memory: 128Mi
 
 csp:
-
-  # Number of CSP replicas. Default 1: single replica, no leader election. Set 2 or 3 for high
-  # availability (active-passive via the alletra-9000-primera-and-3par-csp-leader Lease).
-  # Must be between 1 and 3.
-  replicas: 1
 
   # These values map directly to yaml in the deployment spec, see the kubernetes docs for info
   labels: {}

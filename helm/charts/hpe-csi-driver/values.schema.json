@@ -27,6 +27,7 @@
             "logLevel": "info",
             "kubeletRootDir": "/var/lib/kubelet",
             "nodeIdentityDir": "/etc/hpe-storage",
+            "replicas": 1,
             "disableNodeGetVolumeStats": false,
             "disableNodeMonitor": false,
 	    "maxVolumesPerNode": 250,
@@ -35,23 +36,13 @@
                 "tolerations": [],
                 "affinity": {},
                 "labels": {},
-		"resources": {},
-                "replicas": 1
+		"resources": {}
             },
             "controller": {
                 "nodeSelector": {},
                 "tolerations": [],
                 "affinity": {},
                 "labels": {},
-                "replicas": 1,
-                "podDisruptionBudget": {
-                    "enabled": true
-                },
-                "distributedDedup": {
-                    "ttl": 60,
-                    "reaperInterval": 900,
-                    "maxHoldDuration": 300
-                },
 		"resources": {}
             },
             "node": {
@@ -268,6 +259,15 @@
             "type": "integer",
             "default": 250
 	},
+        "replicas": {
+            "$id": "#/properties/replicas",
+            "title": "CSI controller and Primera/3PAR CSP replicas",
+            "description": "Replica count for both hpe-csi-controller and hpe_3par_primera_csp (Alletra B10000/9000, Primera and 3PAR) pods. Does not scale other CSPs or node pods. Set 2 or 3 for HA; 1 disables leader election and uses in-process request deduplication.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1
+        },
         "csp": {
             "type": "object",
             "properties": {
@@ -298,15 +298,6 @@
                 "description": "Labels to apply to the CSPs.",
                 "type": "object",
                 "default": {}
-            },
-            "replicas": {
-                "$id": "#/properties/csp/properties/replicas",
-                "title": "CSP replicas",
-                "description": "Number of primera3par-csp replicas for HA (active-passive via the alletra-9000-primera-and-3par-csp-leader Lease when greater than 1). Must be between 1 and 3.",
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 3,
-                "default": 1
             },
 	    "resources": {
                 "$id": "#/properties/csp/properties/resources",
@@ -359,54 +350,6 @@
                 "description": "Labels to apply to the controller driver.",
                 "type": "object",
                 "default": {}
-            },
-            "replicas": {
-                "$id": "#/properties/controller/properties/replicas",
-                "title": "Controller replicas",
-                "description": "Number of controller replicas for HA. Leader election on the 7 leader-election-capable sidecars, the pod-monitor Lease and cross-pod request dedup activate automatically when greater than 1. Must be between 1 and 3.",
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 3,
-                "default": 1
-            },
-            "podDisruptionBudget": {
-                "$id": "#/properties/controller/properties/podDisruptionBudget",
-                "title": "Controller PodDisruptionBudget",
-                "description": "Optional PodDisruptionBudget (minAvailable: 1) for the hpe-csi-controller Deployment. Only rendered when replicas > 1.",
-                "type": "object",
-                "properties": {
-                    "enabled": {
-                        "type": "boolean",
-                        "title": "Enable the controller PodDisruptionBudget",
-                        "default": true
-                    }
-                }
-            },
-            "distributedDedup": {
-                "$id": "#/properties/controller/properties/distributedDedup",
-                "title": "Distributed duplicate-request dedup timings",
-                "description": "TTL (seconds) for the per-request-key Lease, the reaper interval (seconds) that garbage-collects stale Leases, and maxHoldDuration (seconds) bounding how long one request keeps renewing its Lease. Applies to hpe-csi-driver and csi-extensions. Used only when no --dbserver is configured.",
-                "type": "object",
-                "properties": {
-                    "ttl": {
-                        "type": "integer",
-                        "title": "Lease TTL in seconds",
-                        "minimum": 1,
-                        "default": 60
-                    },
-                    "reaperInterval": {
-                        "type": "integer",
-                        "title": "Reaper interval in seconds",
-                        "minimum": 1,
-                        "default": 900
-                    },
-                    "maxHoldDuration": {
-                        "type": "integer",
-                        "title": "Max Lease hold/renewal duration in seconds",
-                        "minimum": 1,
-                        "default": 300
-                    }
-                }
             },
 	    "resources": {
                 "$id": "#/properties/controller/properties/resources",

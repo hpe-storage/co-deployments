@@ -1,5 +1,5 @@
 {{- /* Single source for the replica count so replicas: and every HA gate always agree. */ -}}
-{{- $controllerReplicas := int (.Values.controller.replicas | default 1) }}
+{{- $controllerReplicas := int (.Values.replicas | default 1) }}
 ---
 
 #############################################
@@ -156,11 +156,11 @@ spec:
             - name: PODMONITOR_LEADER_ELECTION_RETRY_PERIOD
               value: "2s"
             - name: DEDUP_LOCK_TTL
-              value: {{ printf "%ds" (int .Values.controller.distributedDedup.ttl) | quote }}
+              value: "60s"
             - name: DEDUP_REAPER_INTERVAL
-              value: {{ printf "%ds" (int .Values.controller.distributedDedup.reaperInterval) | quote }}
+              value: "900s"
             - name: DEDUP_MAX_HOLD_DURATION
-              value: {{ printf "%ds" (int .Values.controller.distributedDedup.maxHoldDuration) | quote }}
+              value: "300s"
             {{- else if eq $controllerReplicas 1 }}
             # Single replica: no pod-monitor Lease and in-process dedup only (pre-HA behaviour).
             - name: PODMONITOR_LEADER_ELECTION_ENABLED
@@ -274,11 +274,11 @@ spec:
                   fieldPath: metadata.namespace
             {{- if gt $controllerReplicas 1 }}
             - name: DEDUP_LOCK_TTL
-              value: {{ printf "%ds" (int .Values.controller.distributedDedup.ttl) | quote }}
+              value: "60s"
             - name: DEDUP_REAPER_INTERVAL
-              value: {{ printf "%ds" (int .Values.controller.distributedDedup.reaperInterval) | quote }}
+              value: "900s"
             - name: DEDUP_MAX_HOLD_DURATION
-              value: {{ printf "%ds" (int .Values.controller.distributedDedup.maxHoldDuration) | quote }}
+              value: "300s"
             {{- else if eq $controllerReplicas 1 }}
             # Single replica: in-process dedup only (pre-HA behaviour).
             - name: DEDUP_DISTRIBUTED_ENABLED
@@ -337,7 +337,7 @@ spec:
               app: hpe-csi-controller
       {{- end }}
 
-{{- if and .Values.controller.podDisruptionBudget.enabled (gt $controllerReplicas 1) }}
+{{- if gt $controllerReplicas 1 }}
 ---
 ### Controller PodDisruptionBudget ###
 apiVersion: policy/v1
