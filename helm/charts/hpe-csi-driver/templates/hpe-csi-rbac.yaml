@@ -543,9 +543,6 @@ metadata:
   namespace: {{ .Release.Namespace }}
 
 ---
-# hpe-csp-sa needs its own Lease for the alletra-9000-primera-and-3par-csp-leader election (CON-4980).
-# Scoped to hpe-csp-sa only; hpe-csi-driver-role is also bound to hpe-csi-node-sa, which has no
-# business creating Leases.
 kind: Role
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:

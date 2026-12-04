@@ -1,20 +1,11 @@
-{{- /* Single source for the replica count so replicas: and every HA gate always agree. */ -}}
-{{- $controllerReplicas := int (.Values.replicas | default 1) }}
 ---
-
-#############################################
-############  Controller driver  ############
-#############################################
-
 kind: Deployment
 apiVersion: apps/v1
 metadata:
   name: hpe-csi-controller
   namespace: {{ .Release.Namespace }}
 spec:
-  replicas: {{ $controllerReplicas }}
-  # Kill-then-create instead of surge-then-kill: with hard pod anti-affinity, a surge pod can
-  # never schedule once every node already hosts a replica, deadlocking the rollout.
+  replicas: {{ int .Values.replicas }}
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -55,7 +46,7 @@ spec:
             - "--worker-threads=16"
             - "--feature-gates=Topology=true"
             - "--immediate-topology=false"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -77,7 +68,7 @@ spec:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
             - "--timeout=180s"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -98,7 +89,7 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -119,7 +110,7 @@ spec:
           args:
             - "--csi-address=$(ADDRESS)"
             - "--v=5"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -143,12 +134,11 @@ spec:
             - "--pod-monitor"
             - "--pod-monitor-interval=30"
           env:
-            # Used by Lease clients when replicas > 1.
             - name: POD_NAMESPACE
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - name: PODMONITOR_LEADER_ELECTION_LEASE_DURATION
               value: "20s"
             - name: PODMONITOR_LEADER_ELECTION_RENEW_DEADLINE
@@ -161,8 +151,7 @@ spec:
               value: "900s"
             - name: DEDUP_MAX_HOLD_DURATION
               value: "300s"
-            {{- else if eq $controllerReplicas 1 }}
-            # Single replica: no pod-monitor Lease and in-process dedup only (pre-HA behaviour).
+            {{- else if eq (int .Values.replicas) 1 }}
             - name: PODMONITOR_LEADER_ELECTION_ENABLED
               value: "false"
             - name: DEDUP_DISTRIBUTED_ENABLED
@@ -202,7 +191,7 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -223,7 +212,7 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -244,7 +233,7 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - "--leader-election=true"
             - "--leader-election-namespace={{ .Release.Namespace }}"
             - "--leader-election-lease-duration=20s"
@@ -266,20 +255,18 @@ spec:
             - "--v=5"
             - "--endpoint=$(CSI_ENDPOINT)"
           env:
-            # Used by Lease clients when replicas > 1.
             - name: POD_NAMESPACE
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
-            {{- if gt $controllerReplicas 1 }}
+            {{- if gt (int .Values.replicas) 1 }}
             - name: DEDUP_LOCK_TTL
               value: "60s"
             - name: DEDUP_REAPER_INTERVAL
               value: "900s"
             - name: DEDUP_MAX_HOLD_DURATION
               value: "300s"
-            {{- else if eq $controllerReplicas 1 }}
-            # Single replica: in-process dedup only (pre-HA behaviour).
+            {{- else if eq (int .Values.replicas) 1 }}
             - name: DEDUP_DISTRIBUTED_ENABLED
               value: "false"
             {{- end }}
@@ -317,10 +304,8 @@ spec:
       {{- if .Values.controller.affinity }}
       affinity:
 {{ toYaml .Values.controller.affinity | indent 8 }}
-      {{- else if gt $controllerReplicas 1 }}
+      {{- else if gt (int .Values.replicas) 1 }}
       affinity:
-        # Hard: a replacement pod stays Pending rather than co-locate, and lands on a
-        # recovered/new node once one satisfying this constraint becomes schedulable.
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
@@ -336,9 +321,8 @@ spec:
               app: hpe-csi-controller
       {{- end }}
 
-{{- if gt $controllerReplicas 1 }}
+{{- if gt (int .Values.replicas) 1 }}
 ---
-### Controller PodDisruptionBudget ###
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:

@@ -64,6 +64,7 @@
         "logLevel",
         "kubeletRootDir",
         "nodeIdentityDir",
+        "replicas",
         "disableNodeGetVolumeStats",
         "disableNodeMonitor",
         "disableHostname",
@@ -261,8 +262,8 @@
 	},
         "replicas": {
             "$id": "#/properties/replicas",
-            "title": "CSI controller and Primera/3PAR CSP replicas",
-            "description": "Replica count for both hpe-csi-controller and hpe_3par_primera_csp (Alletra B10000/9000, Primera and 3PAR) pods. Does not scale other CSPs or node pods. Set 2 or 3 for HA; 1 disables leader election and uses in-process request deduplication.",
+            "title": "Replicas",
+            "description": "Replica count for controllers that support multiple replicas.",
             "type": "integer",
             "minimum": 1,
             "maximum": 3,
