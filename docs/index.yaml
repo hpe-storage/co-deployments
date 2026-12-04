@@ -352,9 +352,9 @@ entries:
         - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-array-exporter
     apiVersion: v1
     appVersion: 3.4.0-beta2
-    created: "2026-12-04T08:19:11.467384421Z"
+    created: "2026-12-04T18:04:53.146243+05:30"
     description: A Helm chart for installing the HPE CSI Driver for Kubernetes
-    digest: 8657d07e4a585c4e40107d9ac396d4b1ea96b084bd432090c3ce03b914335c28
+    digest: 342e8943f321569edae08b0e85859500fd30c871e90569c033c3a0473f28653e
     home: https://hpe.com/storage/containers
     icon: https://raw.githubusercontent.com/hpe-storage/co-deployments/master/docs/assets/hpedev.png
     keywords:
@@ -370,120 +370,6 @@ entries:
     urls:
     - hpe-csi-driver-3.4.0-beta2.tgz
     version: 3.4.0-beta2
-  - annotations:
-      artifacthub.io/category: storage
-      artifacthub.io/containsSecurityUpdates: "true"
-      artifacthub.io/license: Apache-2.0
-      artifacthub.io/links: |
-        - name: Release Highlights
-          url: https://scod.hpedev.io/csi_driver/index.html#latest_release
-        - name: Release Notes
-          url: https://github.com/hpe-storage/csi-driver/tree/master/release-notes
-        - name: Documentation
-          url: https://scod.hpedev.io/csi_driver
-        - name: Chart Source
-          url: https://github.com/hpe-storage/co-deployments
-      artifacthub.io/prerelease: "true"
-      artifacthub.io/recommendations: |
-        - url: https://artifacthub.io/packages/olm/community-operators/hpe-csi-operator
-        - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-csi-info-metrics
-        - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-array-exporter
-    apiVersion: v1
-    appVersion: 3.4.0-beta1
-    created: "2026-11-26T08:27:37.337879772Z"
-    description: A Helm chart for installing the HPE CSI Driver for Kubernetes
-    digest: d2f269dbfeb8bca2c136db4773f745cf36c7018ce403ecc32d41a57c6374a302
-    home: https://hpe.com/storage/containers
-    icon: https://raw.githubusercontent.com/hpe-storage/co-deployments/master/docs/assets/hpedev.png
-    keywords:
-    - HPE
-    - Storage
-    - CSI
-    maintainers:
-    - email: dev-hi-containers@hpe.com
-      name: datamattsson
-    name: hpe-csi-driver
-    sources:
-    - https://github.com/hpe-storage/csi-driver
-    urls:
-    - hpe-csi-driver-3.4.0-beta1.tgz
-    version: 3.4.0-beta1
-  - annotations:
-      artifacthub.io/category: storage
-      artifacthub.io/containsSecurityUpdates: "true"
-      artifacthub.io/license: Apache-2.0
-      artifacthub.io/links: |
-        - name: Release Highlights
-          url: https://scod.hpedev.io/csi_driver/index.html#latest_release
-        - name: Release Notes
-          url: https://github.com/hpe-storage/csi-driver/tree/master/release-notes
-        - name: Documentation
-          url: https://scod.hpedev.io/csi_driver
-        - name: Chart Source
-          url: https://github.com/hpe-storage/co-deployments
-      artifacthub.io/prerelease: "true"
-      artifacthub.io/recommendations: |
-        - url: https://artifacthub.io/packages/olm/community-operators/hpe-csi-operator
-        - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-csi-info-metrics
-        - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-array-exporter
-    apiVersion: v1
-    appVersion: 3.4.0-alpha3
-    created: "2026-11-16T08:29:01.815096621Z"
-    description: A Helm chart for installing the HPE CSI Driver for Kubernetes
-    digest: 53eb84a9b23fc34f1b1995366852769136d1a0bf7ca11626676d094ecaf17e0e
-    home: https://hpe.com/storage/containers
-    icon: https://raw.githubusercontent.com/hpe-storage/co-deployments/master/docs/assets/hpedev.png
-    keywords:
-    - HPE
-    - Storage
-    - CSI
-    maintainers:
-    - email: dev-hi-containers@hpe.com
-      name: datamattsson
-    name: hpe-csi-driver
-    sources:
-    - https://github.com/hpe-storage/csi-driver
-    urls:
-    - hpe-csi-driver-3.4.0-alpha3.tgz
-    version: 3.4.0-alpha3
-  - annotations:
-      artifacthub.io/category: storage
-      artifacthub.io/containsSecurityUpdates: "true"
-      artifacthub.io/license: Apache-2.0
-      artifacthub.io/links: |
-        - name: Release Highlights
-          url: https://scod.hpedev.io/csi_driver/index.html#latest_release
-        - name: Release Notes
-          url: https://github.com/hpe-storage/csi-driver/tree/master/release-notes
-        - name: Documentation
-          url: https://scod.hpedev.io/csi_driver
-        - name: Chart Source
-          url: https://github.com/hpe-storage/co-deployments
-      artifacthub.io/prerelease: "true"
-      artifacthub.io/recommendations: |
-        - url: https://artifacthub.io/packages/olm/community-operators/hpe-csi-operator
-        - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-csi-info-metrics
-        - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-array-exporter
-    apiVersion: v1
-    appVersion: 3.4.0-alpha1
-    created: "2026-10-14T13:42:56.375071371Z"
-    description: A Helm chart for installing the HPE CSI Driver for Kubernetes
-    digest: 32496f3957fa0be48d8928e21579f85fe6678bb3b147bed775e326325d778976
-    home: https://hpe.com/storage/containers
-    icon: https://raw.githubusercontent.com/hpe-storage/co-deployments/master/docs/assets/hpedev.png
-    keywords:
-    - HPE
-    - Storage
-    - CSI
-    maintainers:
-    - email: dev-hi-containers@hpe.com
-      name: datamattsson
-    name: hpe-csi-driver
-    sources:
-    - https://github.com/hpe-storage/csi-driver
-    urls:
-    - hpe-csi-driver-3.4.0-alpha1.tgz
-    version: 3.4.0-alpha1
   - annotations:
       artifacthub.io/category: storage
       artifacthub.io/containsSecurityUpdates: "false"
@@ -2375,4 +2261,4 @@ entries:
     urls:
     - hpe-greenlake-file-csi-driver-1.0.0-beta.tgz
     version: 1.0.0-beta
-generated: "2026-12-04T08:19:11.463271187Z"
+generated: "2026-12-04T18:04:53.145319+05:30"
