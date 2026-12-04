@@ -1,5 +1,5 @@
 {{- /* Single source for the replica count so replicas: and every HA gate always agree. */ -}}
-{{- $cspReplicas := int (.Values.csp.replicas | default 1) }}
+{{- $cspReplicas := int (.Values.replicas | default 1) }}
 {{- if not .Values.disable.alletraStorageMP }}
 ---
 ### Alletra Storage MP B10000 CSP Service ###
