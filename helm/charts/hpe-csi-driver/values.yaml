@@ -123,10 +123,10 @@ node:
 
 # Release images
 images:
-  csiNodeDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta2
-  csiControllerDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta2
+  csiNodeDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta3
+  csiControllerDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta3
   nimbleCSP: quay.io/balakroh/alletra-6000-and-nimble-csp:v3.4.0-alpha3
-  primera3parCSP: quay.io/prashant_hpe/alletra-9000-primera-and-3par-csp:v3.4.0-beta2
+  primera3parCSP: quay.io/prashant_hpe/alletra-9000-primera-and-3par-csp:v3.4.0-beta3
   b10000FileServiceCSP: quay.io/prashant_hpe/alletrastoragemp-b10000-nfs-csp:v1.4.0-beta2
   x10000FileServiceCSP: quay.io/prashant_hpe/alletrastoragemp-x10000-nfs-csp:v1.2.0-beta2
   nfsProvisioner: quay.io/prashant_hpe/nfs-provisioner:v3.0.12-beta2
@@ -134,8 +134,8 @@ images:
   csiVolumeGroupProvisioner: quay.io/prashant_hpe/volume-group-provisioner:v1.2.0-beta2
   csiVolumeGroupSnapshotter: quay.io/prashant_hpe/volume-group-snapshotter:v1.2.0-beta2
   csiVolumeMutator: quay.io/prashant_hpe/volume-mutator:v1.5.0-beta2
-  csiAttacher: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
-  csiNodeDriverRegistrar: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
-  csiProvisioner: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
-  csiResizer: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
-  csiSnapshotter: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+  csiAttacher: registry.k8s.io/sig-storage/csi-attacher:v4.12.0
+  csiNodeDriverRegistrar: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.17.0
+  csiProvisioner: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+  csiResizer: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+  csiSnapshotter: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0

@@ -65,6 +65,8 @@ spec:
     matchLabels:
       app: primera3par-csp
   replicas: 1
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
@@ -72,9 +74,10 @@ spec:
     spec:
       serviceAccountName: hpe-csp-sa
       priorityClassName: system-cluster-critical
+      terminationGracePeriodSeconds: 90
       containers:
         - name: primera3par-csp
-          image: "quay.io/prashant_hpe/alletra-9000-primera-and-3par-csp:v3.4.0-beta2"
+          image: "quay.io/prashant_hpe/alletra-9000-primera-and-3par-csp:v3.4.0-beta3"
           resources:
             limits:
               cpu: 2000m
@@ -84,6 +87,10 @@ spec:
               memory: 128Mi
           imagePullPolicy: "IfNotPresent"
           env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
             - name: CRD_CLIENT_CONFIG_QPS
               value: "35"
             - name: CRD_CLIENT_CONFIG_BURST
@@ -93,13 +100,36 @@ spec:
             # GOMEMLIMIT set to 850MiB (~83% of this container's 1Gi memory limit) to run the Go GC before the hard limit (ESC-17696).
             - name: GOMEMLIMIT
               value: "850MiB"
+            - name: CSP_LEADER_ELECTION_ENABLED
+              value: "false"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 2
           ports:
             - containerPort: 8080
           volumeMounts:
             - name: log-dir
               mountPath: /var/log
+            - name: leader-state
+              mountPath: /run/leader-state
       volumes:
         - name: log-dir
           hostPath:
             path: /var/log
+        - name: leader-state
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
 

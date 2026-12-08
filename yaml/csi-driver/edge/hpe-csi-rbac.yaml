@@ -24,6 +24,7 @@ metadata:
   name: hpe-csp-sa
   namespace: hpe-storage
 
+
 ---
 # Source: hpe-csi-driver/templates/hpe-csi-rbac.yaml
 kind: ClusterRole
@@ -555,6 +556,19 @@ rules:
 
 ---
 # Source: hpe-csi-driver/templates/hpe-csi-rbac.yaml
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  namespace: hpe-storage
+  name: hpe-csp-leader-election-cfg
+rules:
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "watch", "list", "delete", "update", "create"]
+
+
+---
+# Source: hpe-csi-driver/templates/hpe-csi-rbac.yaml
 kind: RoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
@@ -586,4 +600,20 @@ roleRef:
   name: hpe-csi-mutator-cfg
   apiGroup: rbac.authorization.k8s.io
 
+
+---
+# Source: hpe-csi-driver/templates/hpe-csi-rbac.yaml
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: hpe-csp-leader-election-binding
+  namespace: hpe-storage
+subjects:
+  - kind: ServiceAccount
+    name: hpe-csp-sa
+    namespace: hpe-storage
+roleRef:
+  kind: Role
+  name: hpe-csp-leader-election-cfg
+  apiGroup: rbac.authorization.k8s.io
 
