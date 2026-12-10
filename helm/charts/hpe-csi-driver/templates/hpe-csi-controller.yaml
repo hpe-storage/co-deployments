@@ -10,7 +10,12 @@ metadata:
   name: hpe-csi-controller
   namespace: {{ .Release.Namespace }}
 spec:
-  replicas: 1
+  replicas: {{ int .Values.replicas }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
   selector:
     matchLabels:
       app: hpe-csi-controller
@@ -46,6 +51,13 @@ spec:
             - "--worker-threads=16"
             - "--feature-gates=Topology=true"
             - "--immediate-topology=false"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi.sock
@@ -61,6 +73,13 @@ spec:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
             - "--timeout=180s"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi.sock
@@ -75,6 +94,13 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi.sock
@@ -89,6 +115,13 @@ spec:
           args:
             - "--csi-address=$(ADDRESS)"
             - "--v=5"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi.sock
@@ -106,6 +139,29 @@ spec:
             - "--pod-monitor"
             - "--pod-monitor-interval=30"
           env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            {{- if gt (int .Values.replicas) 1 }}
+            - name: PODMONITOR_LEADER_ELECTION_LEASE_DURATION
+              value: "20s"
+            - name: PODMONITOR_LEADER_ELECTION_RENEW_DEADLINE
+              value: "8s"
+            - name: PODMONITOR_LEADER_ELECTION_RETRY_PERIOD
+              value: "2s"
+            - name: DEDUP_LOCK_TTL
+              value: "60s"
+            - name: DEDUP_REAPER_INTERVAL
+              value: "900s"
+            - name: DEDUP_MAX_HOLD_DURATION
+              value: "300s"
+            {{- else if eq (int .Values.replicas) 1 }}
+            - name: PODMONITOR_LEADER_ELECTION_ENABLED
+              value: "false"
+            - name: DEDUP_DISTRIBUTED_ENABLED
+              value: "false"
+            {{- end }}
             - name: CSI_ENDPOINT
               value: unix:///var/lib/csi/sockets/pluginproxy/csi.sock
             - name: LOG_LEVEL
@@ -141,6 +197,13 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi-extensions.sock
@@ -155,6 +218,13 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi-extensions.sock
@@ -169,6 +239,13 @@ spec:
           args:
             - "--v=5"
             - "--csi-address=$(ADDRESS)"
+            {{- if gt (int .Values.replicas) 1 }}
+            - "--leader-election=true"
+            - "--leader-election-namespace={{ .Release.Namespace }}"
+            - "--leader-election-lease-duration=20s"
+            - "--leader-election-renew-deadline=8s"
+            - "--leader-election-retry-period=2s"
+            {{- end }}
           env:
             - name: ADDRESS
               value: /var/lib/csi/sockets/pluginproxy/csi-extensions.sock
@@ -184,6 +261,21 @@ spec:
             - "--v=5"
             - "--endpoint=$(CSI_ENDPOINT)"
           env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            {{- if gt (int .Values.replicas) 1 }}
+            - name: DEDUP_LOCK_TTL
+              value: "60s"
+            - name: DEDUP_REAPER_INTERVAL
+              value: "900s"
+            - name: DEDUP_MAX_HOLD_DURATION
+              value: "300s"
+            {{- else if eq (int .Values.replicas) 1 }}
+            - name: DEDUP_DISTRIBUTED_ENABLED
+              value: "false"
+            {{- end }}
             - name: CSI_ENDPOINT
               value: unix:///var/lib/csi/sockets/pluginproxy/csi-extensions.sock
             - name: LOG_LEVEL
@@ -218,4 +310,33 @@ spec:
       {{- if .Values.controller.affinity }}
       affinity:
 {{ toYaml .Values.controller.affinity | indent 8 }}
+      {{- else if gt (int .Values.replicas) 1 }}
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: hpe-csi-controller
+              topologyKey: kubernetes.io/hostname
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: hpe-csi-controller
       {{- end }}
+
+{{- if gt (int .Values.replicas) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: hpe-csi-controller-pdb
+  namespace: {{ .Release.Namespace }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: hpe-csi-controller
+{{- end }}

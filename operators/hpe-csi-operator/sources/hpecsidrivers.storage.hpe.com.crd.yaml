@@ -162,6 +162,11 @@ spec:
               logLevel:
                 description: Default logLevel for HPE CSI driver deployments
                 type: string
+              replicas:
+                description: Replica count for controllers that support multiple replicas
+                type: integer
+                minimum: 1
+                maximum: 3
               csp:
                 description: CSP parameters to be configured
                 properties:

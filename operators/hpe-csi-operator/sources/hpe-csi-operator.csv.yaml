@@ -214,6 +214,11 @@ spec:
             path: nodeIdentityDir
             x-descriptors:
               - "urn:alm:descriptor:com.tectonic.ui:text"
+          - displayName: Replicas
+            description: "Replica count for controllers that support multiple replicas."
+            path: replicas
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:number"
           - displayName: CSI controller configuration
             description: "Configure CSI controller decorations"
             path: controller
