@@ -133,6 +133,7 @@ spec:
               mountPath: /etc/hpe-storage
             - name: root-dir
               mountPath: /host
+              mountPropagation: "HostToContainer"
         - name: csi-volume-mutator
           image: {{ .Values.images.csiVolumeMutator | quote}}
           resources:
