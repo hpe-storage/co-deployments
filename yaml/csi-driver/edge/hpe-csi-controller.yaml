@@ -119,7 +119,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy
         - name: hpe-csi-driver
-          image: "quay.io/prashant_hpe/csi-driver:v3.4.0-beta3"
+          image: "quay.io/prashant_hpe/csi-driver:v3.4.0-beta4"
           resources:
             limits:
               cpu: 2000m
@@ -162,6 +162,7 @@ spec:
               mountPath: /etc/hpe-storage
             - name: root-dir
               mountPath: /host
+              mountPropagation: "HostToContainer"
         - name: csi-volume-mutator
           image: "quay.io/prashant_hpe/volume-mutator:v1.5.0-beta2"
           resources:

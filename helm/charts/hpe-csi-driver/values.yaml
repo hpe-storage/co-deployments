@@ -123,8 +123,8 @@ node:
 
 # Release images
 images:
-  csiNodeDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta3
-  csiControllerDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta3
+  csiNodeDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta4
+  csiControllerDriver: quay.io/prashant_hpe/csi-driver:v3.4.0-beta4
   nimbleCSP: quay.io/balakroh/alletra-6000-and-nimble-csp:v3.4.0-alpha3
   primera3parCSP: quay.io/prashant_hpe/alletra-9000-primera-and-3par-csp:v3.4.0-beta3
   b10000FileServiceCSP: quay.io/prashant_hpe/alletrastoragemp-b10000-nfs-csp:v1.4.0-beta2
