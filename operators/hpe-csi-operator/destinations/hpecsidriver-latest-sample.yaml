@@ -45,22 +45,22 @@ spec:
   disablePreInstallHooks: false
   imagePullPolicy: IfNotPresent
   images:
-    b10000FileServiceCSP: quay.io/hpestorage/alletrastoragemp-b10000-nfs-csp:v1.3.0
-    csiAttacher: registry.k8s.io/sig-storage/csi-attacher:v4.12.0
-    csiControllerDriver: quay.io/hpestorage/csi-driver:v3.3.1
-    csiExtensions: quay.io/hpestorage/csi-extensions:v1.3.0
-    csiNodeDriver: quay.io/hpestorage/csi-driver:v3.3.1
-    csiNodeDriverRegistrar: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.17.0
-    csiProvisioner: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
-    csiResizer: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
-    csiSnapshotter: registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0
-    csiVolumeGroupProvisioner: quay.io/hpestorage/volume-group-provisioner:v1.1.0
-    csiVolumeGroupSnapshotter: quay.io/hpestorage/volume-group-snapshotter:v1.1.0
-    csiVolumeMutator: quay.io/hpestorage/volume-mutator:v1.4.0
-    nfsProvisioner: quay.io/hpestorage/nfs-provisioner:v3.0.11
-    nimbleCSP: quay.io/hpestorage/alletra-6000-and-nimble-csp:v3.3.0
-    primera3parCSP: quay.io/hpestorage/alletra-9000-primera-and-3par-csp:v3.3.1
-    x10000FileServiceCSP: quay.io/hpestorage/alletrastoragemp-x10000-nfs-csp:v1.1.0
+    b10000FileServiceCSP: quay.io/hpestorage/alletrastoragemp-b10000-nfs-csp:v1.4.0
+    csiAttacher: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
+    csiControllerDriver: quay.io/hpestorage/csi-driver:v3.4.0
+    csiExtensions: quay.io/hpestorage/csi-extensions:v1.4.0
+    csiNodeDriver: quay.io/hpestorage/csi-driver:v3.4.0
+    csiNodeDriverRegistrar: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
+    csiProvisioner: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
+    csiResizer: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
+    csiSnapshotter: registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1
+    csiVolumeGroupProvisioner: quay.io/hpestorage/volume-group-provisioner:v1.2.0
+    csiVolumeGroupSnapshotter: quay.io/hpestorage/volume-group-snapshotter:v1.2.0
+    csiVolumeMutator: quay.io/hpestorage/volume-mutator:v1.5.0
+    nfsProvisioner: quay.io/hpestorage/nfs-provisioner:v3.0.12
+    nimbleCSP: quay.io/hpestorage/alletra-6000-and-nimble-csp:v3.4.0
+    primera3parCSP: quay.io/hpestorage/alletra-9000-primera-and-3par-csp:v3.4.0
+    x10000FileServiceCSP: quay.io/hpestorage/alletrastoragemp-x10000-nfs-csp:v1.2.0
   iscsi:
     chapSecretName: ""
   kubeletRootDir: /var/lib/kubelet
@@ -79,5 +79,7 @@ spec:
         cpu: 100m
         memory: 128Mi
     tolerations: []
+  nodeIdentityDir: /etc/hpe-storage
+  replicas: 1
   
   

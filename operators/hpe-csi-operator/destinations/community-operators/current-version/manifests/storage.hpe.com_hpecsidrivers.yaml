@@ -2169,6 +2169,14 @@ spec:
                       type: object
                     type: array
                 type: object
+              nodeIdentityDir:
+                description: Relocate the node identity directory
+                type: string
+              replicas:
+                description: Replica count for controllers that support multiple replicas
+                maximum: 3
+                minimum: 1
+                type: integer
             type: object
           status:
             description: HpecsidriverStatus defines the observed state of HPECSIDriver

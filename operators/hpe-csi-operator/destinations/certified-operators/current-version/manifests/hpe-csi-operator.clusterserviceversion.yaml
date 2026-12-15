@@ -61,22 +61,22 @@ metadata:
             "disablePreInstallHooks": false,
             "imagePullPolicy": "IfNotPresent",
             "images": {
-              "b10000FileServiceCSP": "quay.io/hpestorage/alletrastoragemp-b10000-nfs-csp@sha256:efaca660f9f0656e2648cbac2806f47c11471afe40506fdecc25cab96b04c49c",
-              "csiAttacher": "registry.k8s.io/sig-storage/csi-attacher@sha256:b9dc9a714a484ccdeeb6f86d88d4db9b7a5ecfc5a55da6db3a60bb3fa33c278a",
-              "csiControllerDriver": "quay.io/hpestorage/csi-driver@sha256:1f7aa5a933055def79fb01c103fe3b0db5cdab7ec459a2e6d49a2d6273dc7adc",
-              "csiExtensions": "quay.io/hpestorage/csi-extensions@sha256:df65cea358059a4e5b9cc03e0d522ac430b310ed8ef159df424a580e3d97ee31",
-              "csiNodeDriver": "quay.io/hpestorage/csi-driver@sha256:1f7aa5a933055def79fb01c103fe3b0db5cdab7ec459a2e6d49a2d6273dc7adc",
-              "csiNodeDriverRegistrar": "registry.k8s.io/sig-storage/csi-node-driver-registrar@sha256:f9de845b170155199f2a2a3f9531cf13d78e31235e9db6b6582a8b0db0a50dad",
-              "csiProvisioner": "registry.k8s.io/sig-storage/csi-provisioner@sha256:a4b0b1a37605b7b04a293e136edf7006ec1786a8eb3f4e5a945f81d667dcc371",
-              "csiResizer": "registry.k8s.io/sig-storage/csi-resizer@sha256:ea1d25e23479000c7e8eeb92d827df66258df4e482ca054c5e7ce3fc0f5c41a5",
-              "csiSnapshotter": "registry.k8s.io/sig-storage/csi-snapshotter@sha256:42af0929bcd60a43499825c078a60ff0534e08af8fbeb283aa391be40feb9f3e",
-              "csiVolumeGroupProvisioner": "quay.io/hpestorage/volume-group-provisioner@sha256:9ba017780f80627f01ab482a88a7bc66b794e40256a6789a7708f8b07e85a25b",
-              "csiVolumeGroupSnapshotter": "quay.io/hpestorage/volume-group-snapshotter@sha256:b26660528928a78c00edbc339c1b0177598df8a030c0d93caefdf2c3dd79861a",
-              "csiVolumeMutator": "quay.io/hpestorage/volume-mutator@sha256:3890d0b3aa89bb3bba43b9b2965a2bfc974d49724cc65c698f03503216cc29d4",
-              "nfsProvisioner": "quay.io/hpestorage/nfs-provisioner@sha256:4e90759fa152bb70b45286607602bd761ca25f1034a5b9079ec14a9c4b4c54a7",
-              "nimbleCSP": "quay.io/hpestorage/alletra-6000-and-nimble-csp@sha256:ea653ca39885a763b61dd7d0e5bdd78d6f31c65959097970b702536c03505c6a",
-              "primera3parCSP": "quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:6644ca2369a8ccbf5b686323c2477d07d60ef5d94b27fedea9e14b6d414d5a62",
-              "x10000FileServiceCSP": "quay.io/hpestorage/alletrastoragemp-x10000-nfs-csp@sha256:043bb2ddb64237312d41f0981beeffeeefef8e6fd3dbb9e60ce6fb185e82b095"
+              "b10000FileServiceCSP": "quay.io/hpestorage/alletrastoragemp-b10000-nfs-csp@sha256:902a7b96bf755ff4ea160e4555fdf50c08b289fb8e22b0cbdac371edbeeed35e",
+              "csiAttacher": "registry.k8s.io/sig-storage/csi-attacher@sha256:b398d0f5a30202b5261412023b24057bc5a493d8b2b5dad25ebf5c89966e1559",
+              "csiControllerDriver": "quay.io/hpestorage/csi-driver@sha256:0bf51237a681b126c3dc20c4b076fdcecb9ae6ca7525c0d44b5fd98f4e18d2b7",
+              "csiExtensions": "quay.io/hpestorage/csi-extensions@sha256:3b227e15775b95f374b0401fd583397901b0f8435d0f30fdee95b3360b794e3d",
+              "csiNodeDriver": "quay.io/hpestorage/csi-driver@sha256:0bf51237a681b126c3dc20c4b076fdcecb9ae6ca7525c0d44b5fd98f4e18d2b7",
+              "csiNodeDriverRegistrar": "registry.k8s.io/sig-storage/csi-node-driver-registrar@sha256:f847fb218cdf1d0f0fa79772ca6f46e11d25635eb49c06efb5dccd00b5245ef5",
+              "csiProvisioner": "registry.k8s.io/sig-storage/csi-provisioner@sha256:9e76a2c599ffd7a66f08feeb62ddec61e3545eaa442f8f8f6a495569c0b06829",
+              "csiResizer": "registry.k8s.io/sig-storage/csi-resizer@sha256:d5b040c2f6ffb25127169feeb845aaf1fa3279e510d71fbebe386b5becc625cc",
+              "csiSnapshotter": "registry.k8s.io/sig-storage/csi-snapshotter@sha256:b534b99edb61a5f95e297da8e2a133d36e27ad098e2f643393986e86f093d425",
+              "csiVolumeGroupProvisioner": "quay.io/hpestorage/volume-group-provisioner@sha256:a406c0bb0703c7b4af52148e50ac6ebea584b3857fdecd97ac14975918b5797b",
+              "csiVolumeGroupSnapshotter": "quay.io/hpestorage/volume-group-snapshotter@sha256:91209d6fad97985f7bed11ffc1e034770738741b3b21197a0b579bbceb225efd",
+              "csiVolumeMutator": "quay.io/hpestorage/volume-mutator@sha256:26937fdb7c7e4e402cfde5df09ab6d10e4b165489b39a47fcc390ad643f8da79",
+              "nfsProvisioner": "quay.io/hpestorage/nfs-provisioner@sha256:bc3e537e7a9b30745c631c6371aa9c10b7153597c57cfb2a8a83e837ea09ce70",
+              "nimbleCSP": "quay.io/hpestorage/alletra-6000-and-nimble-csp@sha256:b7230dc97bba4a1a218dff66d538df9fc8a2daaa3a199af081f4cd4018e3ced1",
+              "primera3parCSP": "quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:f69fe3ed585a4fca16c21b119e38f1ba770b4c5cd6072012f02281a0e528b92c",
+              "x10000FileServiceCSP": "quay.io/hpestorage/alletrastoragemp-x10000-nfs-csp@sha256:8c02931f5231fdb51c3863da152bb8ba1b2da94b42ad9a36f07d56289d489135"
             },
             "iscsi": {
               "chapSecretName": ""
@@ -100,15 +100,17 @@ metadata:
                 }
               },
               "tolerations": []
-            }
+            },
+            "nodeIdentityDir": "/etc/hpe-storage",
+            "replicas": 1
           }
         }
       ]
     capabilities: Basic Install
     categories: Storage
     certified: "true"
-    containerImage: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:dc59226b32122e6903e3083e6497abf2b407fe2173420bd5fa9a1b62781702c5
-    createdAt: "2026-11-04T19:31:39Z"
+    containerImage: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:0164a49a83a1a137f880bc23efc5a9bcc9e5fd0291a94cba7e915f6cc0297228
+    createdAt: "2026-12-15T09:34:37Z"
     description: A Container Storage Interface (CSI) driver for HPE storage platforms. The CSI driver allows you to use HPE storage with your preferred container orchestrator.
     features.operators.openshift.io/cnf: "false"
     features.operators.openshift.io/cni: "false"
@@ -120,14 +122,14 @@ metadata:
     features.operators.openshift.io/token-auth-aws: "false"
     features.operators.openshift.io/token-auth-azure: "false"
     features.operators.openshift.io/token-auth-gcp: "false"
-    olm.skipRange: '>=1.0.0 <3.3.1'
+    olm.skipRange: '>=1.0.0 <3.4.0'
     operatorframework.io/suggested-namespace: hpe-storage
     operatorhub.io/ui-metadata-max-k8s-version: "1.37"
     operators.operatorframework.io/builder: operator-sdk-v1.42.3
     operators.operatorframework.io/project_layout: helm.sdk.operatorframework.io/v1
     repository: https://github.com/hpe-storage/co-deployments
     support: HPE
-  name: hpe-csi-operator.v3.3.1
+  name: hpe-csi-operator.v3.4.0
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -268,6 +270,16 @@ spec:
             path: kubeletRootDir
             x-descriptors:
               - urn:alm:descriptor:com.tectonic.ui:text
+          - description: If /etc isn't writable, move this directory to a writable path that preferably survives a reboot
+            displayName: Relocate the node identity directory
+            path: nodeIdentityDir
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:text
+          - description: Replica count for controllers that support multiple replicas.
+            displayName: Replicas
+            path: replicas
+            x-descriptors:
+              - urn:alm:descriptor:com.tectonic.ui:number
           - description: Configure CSI controller decorations
             displayName: CSI controller configuration
             path: controller
@@ -798,6 +810,18 @@ spec:
                 - create
                 - patch
             - apiGroups:
+                - policy
+              resources:
+                - poddisruptionbudgets
+              verbs:
+                - get
+                - watch
+                - list
+                - delete
+                - update
+                - create
+                - patch
+            - apiGroups:
                 - batch
               resources:
                 - jobs
@@ -855,7 +879,7 @@ spec:
                         valueFrom:
                           fieldRef:
                             fieldPath: metadata.annotations['olm.targetNamespaces']
-                    image: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:dc59226b32122e6903e3083e6497abf2b407fe2173420bd5fa9a1b62781702c5
+                    image: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:0164a49a83a1a137f880bc23efc5a9bcc9e5fd0291a94cba7e915f6cc0297228
                     livenessProbe:
                       httpGet:
                         path: /healthz
@@ -947,39 +971,39 @@ spec:
   provider:
     name: HPE
   relatedImages:
-    - image: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:dc59226b32122e6903e3083e6497abf2b407fe2173420bd5fa9a1b62781702c5
-      name: csi-driver-operator-dc59226b32122e6903e3083e6497abf2b407fe2173420bd5fa9a1b62781702c5-annotation
-    - image: quay.io/hpestorage/nfs-provisioner@sha256:4e90759fa152bb70b45286607602bd761ca25f1034a5b9079ec14a9c4b4c54a7
-      name: nfs-provisioner-4e90759fa152bb70b45286607602bd761ca25f1034a5b9079ec14a9c4b4c54a7-annotation
-    - image: quay.io/hpestorage/volume-group-snapshotter@sha256:b26660528928a78c00edbc339c1b0177598df8a030c0d93caefdf2c3dd79861a
-      name: volume-group-snapshotter-b26660528928a78c00edbc339c1b0177598df8a030c0d93caefdf2c3dd79861a-annotation
-    - image: quay.io/hpestorage/volume-group-provisioner@sha256:9ba017780f80627f01ab482a88a7bc66b794e40256a6789a7708f8b07e85a25b
-      name: volume-group-provisioner-9ba017780f80627f01ab482a88a7bc66b794e40256a6789a7708f8b07e85a25b-annotation
-    - image: quay.io/hpestorage/alletrastoragemp-x10000-nfs-csp@sha256:043bb2ddb64237312d41f0981beeffeeefef8e6fd3dbb9e60ce6fb185e82b095
-      name: alletrastoragemp-x10000-nfs-csp-043bb2ddb64237312d41f0981beeffeeefef8e6fd3dbb9e60ce6fb185e82b095-annotation
-    - image: quay.io/hpestorage/volume-mutator@sha256:3890d0b3aa89bb3bba43b9b2965a2bfc974d49724cc65c698f03503216cc29d4
-      name: volume-mutator-3890d0b3aa89bb3bba43b9b2965a2bfc974d49724cc65c698f03503216cc29d4-annotation
-    - image: registry.k8s.io/sig-storage/csi-snapshotter@sha256:42af0929bcd60a43499825c078a60ff0534e08af8fbeb283aa391be40feb9f3e
-      name: csi-snapshotter-42af0929bcd60a43499825c078a60ff0534e08af8fbeb283aa391be40feb9f3e-annotation
-    - image: quay.io/hpestorage/csi-driver@sha256:1f7aa5a933055def79fb01c103fe3b0db5cdab7ec459a2e6d49a2d6273dc7adc
-      name: csi-driver-1f7aa5a933055def79fb01c103fe3b0db5cdab7ec459a2e6d49a2d6273dc7adc-annotation
-    - image: quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:6644ca2369a8ccbf5b686323c2477d07d60ef5d94b27fedea9e14b6d414d5a62
-      name: alletra-9000-primera-and-3par-csp-6644ca2369a8ccbf5b686323c2477d07d60ef5d94b27fedea9e14b6d414d5a62-annotation
-    - image: registry.k8s.io/sig-storage/csi-resizer@sha256:ea1d25e23479000c7e8eeb92d827df66258df4e482ca054c5e7ce3fc0f5c41a5
-      name: csi-resizer-ea1d25e23479000c7e8eeb92d827df66258df4e482ca054c5e7ce3fc0f5c41a5-annotation
-    - image: registry.k8s.io/sig-storage/csi-node-driver-registrar@sha256:f9de845b170155199f2a2a3f9531cf13d78e31235e9db6b6582a8b0db0a50dad
-      name: csi-node-driver-registrar-f9de845b170155199f2a2a3f9531cf13d78e31235e9db6b6582a8b0db0a50dad-annotation
-    - image: quay.io/hpestorage/csi-extensions@sha256:df65cea358059a4e5b9cc03e0d522ac430b310ed8ef159df424a580e3d97ee31
-      name: csi-extensions-df65cea358059a4e5b9cc03e0d522ac430b310ed8ef159df424a580e3d97ee31-annotation
-    - image: quay.io/hpestorage/alletrastoragemp-b10000-nfs-csp@sha256:efaca660f9f0656e2648cbac2806f47c11471afe40506fdecc25cab96b04c49c
-      name: alletrastoragemp-b10000-nfs-csp-efaca660f9f0656e2648cbac2806f47c11471afe40506fdecc25cab96b04c49c-annotation
-    - image: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:dc59226b32122e6903e3083e6497abf2b407fe2173420bd5fa9a1b62781702c5
+    - image: registry.k8s.io/sig-storage/csi-snapshotter@sha256:b534b99edb61a5f95e297da8e2a133d36e27ad098e2f643393986e86f093d425
+      name: csi-snapshotter-b534b99edb61a5f95e297da8e2a133d36e27ad098e2f643393986e86f093d425-annotation
+    - image: quay.io/hpestorage/csi-extensions@sha256:3b227e15775b95f374b0401fd583397901b0f8435d0f30fdee95b3360b794e3d
+      name: csi-extensions-3b227e15775b95f374b0401fd583397901b0f8435d0f30fdee95b3360b794e3d-annotation
+    - image: registry.k8s.io/sig-storage/csi-attacher@sha256:b398d0f5a30202b5261412023b24057bc5a493d8b2b5dad25ebf5c89966e1559
+      name: csi-attacher-b398d0f5a30202b5261412023b24057bc5a493d8b2b5dad25ebf5c89966e1559-annotation
+    - image: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:0164a49a83a1a137f880bc23efc5a9bcc9e5fd0291a94cba7e915f6cc0297228
+      name: csi-driver-operator-0164a49a83a1a137f880bc23efc5a9bcc9e5fd0291a94cba7e915f6cc0297228-annotation
+    - image: quay.io/hpestorage/alletrastoragemp-x10000-nfs-csp@sha256:8c02931f5231fdb51c3863da152bb8ba1b2da94b42ad9a36f07d56289d489135
+      name: alletrastoragemp-x10000-nfs-csp-8c02931f5231fdb51c3863da152bb8ba1b2da94b42ad9a36f07d56289d489135-annotation
+    - image: quay.io/hpestorage/alletra-6000-and-nimble-csp@sha256:b7230dc97bba4a1a218dff66d538df9fc8a2daaa3a199af081f4cd4018e3ced1
+      name: alletra-6000-and-nimble-csp-b7230dc97bba4a1a218dff66d538df9fc8a2daaa3a199af081f4cd4018e3ced1-annotation
+    - image: quay.io/hpestorage/nfs-provisioner@sha256:bc3e537e7a9b30745c631c6371aa9c10b7153597c57cfb2a8a83e837ea09ce70
+      name: nfs-provisioner-bc3e537e7a9b30745c631c6371aa9c10b7153597c57cfb2a8a83e837ea09ce70-annotation
+    - image: quay.io/hpestorage/volume-mutator@sha256:26937fdb7c7e4e402cfde5df09ab6d10e4b165489b39a47fcc390ad643f8da79
+      name: volume-mutator-26937fdb7c7e4e402cfde5df09ab6d10e4b165489b39a47fcc390ad643f8da79-annotation
+    - image: quay.io/hpestorage/volume-group-snapshotter@sha256:91209d6fad97985f7bed11ffc1e034770738741b3b21197a0b579bbceb225efd
+      name: volume-group-snapshotter-91209d6fad97985f7bed11ffc1e034770738741b3b21197a0b579bbceb225efd-annotation
+    - image: quay.io/hpestorage/volume-group-provisioner@sha256:a406c0bb0703c7b4af52148e50ac6ebea584b3857fdecd97ac14975918b5797b
+      name: volume-group-provisioner-a406c0bb0703c7b4af52148e50ac6ebea584b3857fdecd97ac14975918b5797b-annotation
+    - image: quay.io/hpestorage/alletrastoragemp-b10000-nfs-csp@sha256:902a7b96bf755ff4ea160e4555fdf50c08b289fb8e22b0cbdac371edbeeed35e
+      name: alletrastoragemp-b10000-nfs-csp-902a7b96bf755ff4ea160e4555fdf50c08b289fb8e22b0cbdac371edbeeed35e-annotation
+    - image: quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:f69fe3ed585a4fca16c21b119e38f1ba770b4c5cd6072012f02281a0e528b92c
+      name: alletra-9000-primera-and-3par-csp-f69fe3ed585a4fca16c21b119e38f1ba770b4c5cd6072012f02281a0e528b92c-annotation
+    - image: registry.k8s.io/sig-storage/csi-provisioner@sha256:9e76a2c599ffd7a66f08feeb62ddec61e3545eaa442f8f8f6a495569c0b06829
+      name: csi-provisioner-9e76a2c599ffd7a66f08feeb62ddec61e3545eaa442f8f8f6a495569c0b06829-annotation
+    - image: registry.k8s.io/sig-storage/csi-node-driver-registrar@sha256:f847fb218cdf1d0f0fa79772ca6f46e11d25635eb49c06efb5dccd00b5245ef5
+      name: csi-node-driver-registrar-f847fb218cdf1d0f0fa79772ca6f46e11d25635eb49c06efb5dccd00b5245ef5-annotation
+    - image: registry.connect.redhat.com/hpestorage/csi-driver-operator@sha256:0164a49a83a1a137f880bc23efc5a9bcc9e5fd0291a94cba7e915f6cc0297228
       name: manager
-    - image: quay.io/hpestorage/alletra-6000-and-nimble-csp@sha256:ea653ca39885a763b61dd7d0e5bdd78d6f31c65959097970b702536c03505c6a
-      name: alletra-6000-and-nimble-csp-ea653ca39885a763b61dd7d0e5bdd78d6f31c65959097970b702536c03505c6a-annotation
-    - image: registry.k8s.io/sig-storage/csi-provisioner@sha256:a4b0b1a37605b7b04a293e136edf7006ec1786a8eb3f4e5a945f81d667dcc371
-      name: csi-provisioner-a4b0b1a37605b7b04a293e136edf7006ec1786a8eb3f4e5a945f81d667dcc371-annotation
-    - image: registry.k8s.io/sig-storage/csi-attacher@sha256:b9dc9a714a484ccdeeb6f86d88d4db9b7a5ecfc5a55da6db3a60bb3fa33c278a
-      name: csi-attacher-b9dc9a714a484ccdeeb6f86d88d4db9b7a5ecfc5a55da6db3a60bb3fa33c278a-annotation
+    - image: registry.k8s.io/sig-storage/csi-resizer@sha256:d5b040c2f6ffb25127169feeb845aaf1fa3279e510d71fbebe386b5becc625cc
+      name: csi-resizer-d5b040c2f6ffb25127169feeb845aaf1fa3279e510d71fbebe386b5becc625cc-annotation
+    - image: quay.io/hpestorage/csi-driver@sha256:0bf51237a681b126c3dc20c4b076fdcecb9ae6ca7525c0d44b5fd98f4e18d2b7
+      name: csi-driver-0bf51237a681b126c3dc20c4b076fdcecb9ae6ca7525c0d44b5fd98f4e18d2b7-annotation
   selector: {}
-  version: 3.3.1
+  version: 3.4.0
