@@ -77,7 +77,7 @@ spec:
       terminationGracePeriodSeconds: 90
       containers:
         - name: primera3par-csp
-          image: "quay.io/prashant_hpe/alletra-9000-primera-and-3par-csp:v3.4.0-beta3"
+          image: "quay.io/hpestorage/alletra-9000-primera-and-3par-csp:v3.4.0"
           resources:
             limits:
               cpu: 2000m

@@ -119,7 +119,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy
         - name: hpe-csi-driver
-          image: "quay.io/prashant_hpe/csi-driver:v3.4.0-beta4"
+          image: "quay.io/hpestorage/csi-driver:v3.4.0"
           resources:
             limits:
               cpu: 2000m
@@ -146,7 +146,7 @@ spec:
             - name: LOG_LEVEL
               value: info
             - name: RUNTIME_NFS_IMAGE
-              value: quay.io/prashant_hpe/nfs-provisioner:v3.0.12-beta2
+              value: quay.io/hpestorage/nfs-provisioner:v3.0.12
             # GOMEMLIMIT set to 850MiB (~83% of this container's 1Gi memory limit) to run the Go GC before the hard limit (ESC-17696).
             - name: GOMEMLIMIT
               value: "850MiB"
@@ -164,7 +164,7 @@ spec:
               mountPath: /host
               mountPropagation: "HostToContainer"
         - name: csi-volume-mutator
-          image: "quay.io/prashant_hpe/volume-mutator:v1.5.0-beta2"
+          image: "quay.io/hpestorage/volume-mutator:v1.5.0"
           resources:
             limits:
               cpu: 2000m
@@ -183,7 +183,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-volume-group-snapshotter
-          image: "quay.io/prashant_hpe/volume-group-snapshotter:v1.2.0-beta2"
+          image: "quay.io/hpestorage/volume-group-snapshotter:v1.2.0"
           resources:
             limits:
               cpu: 2000m
@@ -202,7 +202,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-volume-group-provisioner
-          image: "quay.io/prashant_hpe/volume-group-provisioner:v1.2.0-beta2"
+          image: "quay.io/hpestorage/volume-group-provisioner:v1.2.0"
           resources:
             limits:
               cpu: 2000m
@@ -221,7 +221,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-extensions
-          image: "quay.io/prashant_hpe/csi-extensions:v1.4.0-beta2"
+          image: "quay.io/hpestorage/csi-extensions:v1.4.0"
           resources:
             limits:
               cpu: 2000m
