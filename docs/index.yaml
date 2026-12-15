@@ -352,9 +352,9 @@ entries:
         - url: https://artifacthub.io/packages/helm/hpe-storage/hpe-array-exporter
     apiVersion: v1
     appVersion: 3.4.0
-    created: "2026-12-15T07:18:21.562968141Z"
+    created: "2026-12-15T07:31:35.473897294Z"
     description: A Helm chart for installing the HPE CSI Driver for Kubernetes
-    digest: aa3fa399c6aed1e093e144b3abc0ff0c518c27d6de00ab81128058cc8281f278
+    digest: 4f5295e7c0b887f5149bf42331e15684d4182d6b0cd6c534a919267dd8d1f9d9
     home: https://hpe.com/storage/containers
     icon: https://raw.githubusercontent.com/hpe-storage/co-deployments/master/docs/assets/hpedev.png
     keywords:
@@ -2375,4 +2375,4 @@ entries:
     urls:
     - hpe-greenlake-file-csi-driver-1.0.0-beta.tgz
     version: 1.0.0-beta
-generated: "2026-12-15T07:18:21.558139256Z"
+generated: "2026-12-15T07:31:35.468029981Z"
