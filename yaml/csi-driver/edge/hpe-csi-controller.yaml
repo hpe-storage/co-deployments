@@ -11,6 +11,11 @@ metadata:
   namespace: hpe-storage
 spec:
   replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
   selector:
     matchLabels:
       app: hpe-csi-controller
@@ -32,7 +37,7 @@ spec:
             value: "1"
       containers:
         - name: csi-provisioner
-          image: "registry.k8s.io/sig-storage/csi-provisioner:v6.3.0"
+          image: "registry.k8s.io/sig-storage/csi-provisioner:v6.4.1"
           resources:
             limits:
               cpu: 2000m
@@ -56,7 +61,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy
         - name: csi-attacher
-          image: "registry.k8s.io/sig-storage/csi-attacher:v4.12.0"
+          image: "registry.k8s.io/sig-storage/csi-attacher:v4.13.1"
           resources:
             limits:
               cpu: 2000m
@@ -76,7 +81,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy
         - name: csi-snapshotter
-          image: "registry.k8s.io/sig-storage/csi-snapshotter:v8.6.0"
+          image: "registry.k8s.io/sig-storage/csi-snapshotter:v8.7.1"
           resources:
             limits:
               cpu: 2000m
@@ -95,7 +100,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-resizer
-          image: "registry.k8s.io/sig-storage/csi-resizer:v2.2.1"
+          image: "registry.k8s.io/sig-storage/csi-resizer:v2.3.1"
           resources:
             limits:
               cpu: 2000m
@@ -114,7 +119,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy
         - name: hpe-csi-driver
-          image: "quay.io/hpestorage/csi-driver:v3.3.1"
+          image: "quay.io/hpestorage/csi-driver:v3.4.0"
           resources:
             limits:
               cpu: 2000m
@@ -128,12 +133,20 @@ spec:
             - "--pod-monitor"
             - "--pod-monitor-interval=30"
           env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: PODMONITOR_LEADER_ELECTION_ENABLED
+              value: "false"
+            - name: DEDUP_DISTRIBUTED_ENABLED
+              value: "false"
             - name: CSI_ENDPOINT
               value: unix:///var/lib/csi/sockets/pluginproxy/csi.sock
             - name: LOG_LEVEL
               value: info
             - name: RUNTIME_NFS_IMAGE
-              value: quay.io/hpestorage/nfs-provisioner:v3.0.11
+              value: quay.io/hpestorage/nfs-provisioner:v3.0.12
             # GOMEMLIMIT set to 850MiB (~83% of this container's 1Gi memory limit) to run the Go GC before the hard limit (ESC-17696).
             - name: GOMEMLIMIT
               value: "850MiB"
@@ -149,8 +162,9 @@ spec:
               mountPath: /etc/hpe-storage
             - name: root-dir
               mountPath: /host
+              mountPropagation: "HostToContainer"
         - name: csi-volume-mutator
-          image: "quay.io/hpestorage/volume-mutator:v1.4.0"
+          image: "quay.io/hpestorage/volume-mutator:v1.5.0"
           resources:
             limits:
               cpu: 2000m
@@ -169,7 +183,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-volume-group-snapshotter
-          image: "quay.io/hpestorage/volume-group-snapshotter:v1.1.0"
+          image: "quay.io/hpestorage/volume-group-snapshotter:v1.2.0"
           resources:
             limits:
               cpu: 2000m
@@ -188,7 +202,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-volume-group-provisioner
-          image: "quay.io/hpestorage/volume-group-provisioner:v1.1.0"
+          image: "quay.io/hpestorage/volume-group-provisioner:v1.2.0"
           resources:
             limits:
               cpu: 2000m
@@ -207,7 +221,7 @@ spec:
             - name: socket-dir
               mountPath: /var/lib/csi/sockets/pluginproxy/
         - name: csi-extensions
-          image: "quay.io/hpestorage/csi-extensions:v1.3.0"
+          image: "quay.io/hpestorage/csi-extensions:v1.4.0"
           resources:
             limits:
               cpu: 2000m
@@ -219,6 +233,12 @@ spec:
             - "--v=5"
             - "--endpoint=$(CSI_ENDPOINT)"
           env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: DEDUP_DISTRIBUTED_ENABLED
+              value: "false"
             - name: CSI_ENDPOINT
               value: unix:///var/lib/csi/sockets/pluginproxy/csi-extensions.sock
             - name: LOG_LEVEL

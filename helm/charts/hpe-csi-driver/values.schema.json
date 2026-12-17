@@ -27,6 +27,7 @@
             "logLevel": "info",
             "kubeletRootDir": "/var/lib/kubelet",
             "nodeIdentityDir": "/etc/hpe-storage",
+            "replicas": 1,
             "disableNodeGetVolumeStats": false,
             "disableNodeMonitor": false,
 	    "maxVolumesPerNode": 250,
@@ -63,6 +64,7 @@
         "logLevel",
         "kubeletRootDir",
         "nodeIdentityDir",
+        "replicas",
         "disableNodeGetVolumeStats",
         "disableNodeMonitor",
         "disableHostname",
@@ -258,7 +260,18 @@
             "type": "integer",
             "default": 250
 	},
+        "replicas": {
+            "$id": "#/properties/replicas",
+            "title": "Replicas",
+            "description": "Replica count for controllers that support multiple replicas.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 1
+        },
         "csp": {
+            "type": "object",
+            "properties": {
             "nodeSelector": {
                 "$id": "#/properties/csp/properties/nodeSelector",
                 "title": "Node selector to control the selection of nodes (optional).",
@@ -306,8 +319,11 @@
                         "default": {} }
                 }
             }
-	},
+	}
+        },
         "controller": {
+            "type": "object",
+            "properties": {
             "nodeSelector": {
                 "$id": "#/properties/controller/properties/nodeSelector",
                 "title": "Node selector to control the selection of nodes (optional).",
@@ -355,6 +371,7 @@
                         "default": {} }
                 }
 	    }
+            }
         },
         "node": {
             "nodeSelector": {

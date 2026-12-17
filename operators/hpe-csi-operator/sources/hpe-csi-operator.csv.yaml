@@ -30,7 +30,7 @@ metadata:
     operatorhub.io/ui-metadata-max-k8s-version: "1.37"
 spec:
   minKubeVersion: 1.33.0
-  replaces: hpe-csi-operator.v3.3.0
+  replaces: hpe-csi-operator.v3.3.1
   # <<< for each new release
   apiservicedefinitions: {}
   install:
@@ -214,6 +214,11 @@ spec:
             path: nodeIdentityDir
             x-descriptors:
               - "urn:alm:descriptor:com.tectonic.ui:text"
+          - displayName: Replicas
+            description: "Replica count for controllers that support multiple replicas."
+            path: replicas
+            x-descriptors:
+              - "urn:alm:descriptor:com.tectonic.ui:hidden"
           - displayName: CSI controller configuration
             description: "Configure CSI controller decorations"
             path: controller

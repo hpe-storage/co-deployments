@@ -31,7 +31,7 @@ spec:
             value: "1"
       initContainers:
         - name: hpe-csi-node-init
-          image: "quay.io/hpestorage/csi-driver:v3.3.1"
+          image: "quay.io/hpestorage/csi-driver:v3.4.0"
           resources:
             limits:
               cpu: 2000m
@@ -86,7 +86,7 @@ spec:
             allowPrivilegeEscalation: true
       containers:
         - name: csi-node-driver-registrar
-          image: "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.17.0"
+          image: "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1"
           resources:
             limits:
               cpu: 2000m
@@ -115,7 +115,7 @@ spec:
             - name: registration-dir
               mountPath: /registration
         - name: hpe-csi-driver
-          image: "quay.io/hpestorage/csi-driver:v3.3.1"
+          image: "quay.io/hpestorage/csi-driver:v3.4.0"
           resources:
             limits:
               cpu: 2000m
